@@ -1,0 +1,54 @@
+# =============================================================
+#  BastióSystems - .gitignore
+#  Objetivo: no subir NUNCA a GitHub secretos, datos ni backups.
+# =============================================================
+
+# --- Secretos y variables de entorno -------------------------
+# Contraseñas de PostgreSQL, Grafana, etc. Solo se sube la plantilla .env.example
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+
+# --- Claves y certificados -----------------------------------
+# Claves SSH (Nodo 1 -> Nodo 2) y certificados SSL de Nginx
+id_rsa*
+id_ed25519*
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+nginx/ssl/*
+!nginx/ssl/.gitkeep
+
+# --- Copias de seguridad y datos de la base de datos ---------
+# Volcados lógicos (pg_dump), segmentos WAL y datos persistentes
+*.sql.gz
+*.dump
+*.backup
+backups/
+wal_archive/
+pgdata/
+data/
+
+# --- Datos generados por la monitorización -------------------
+prometheus_data/
+grafana_data/
+
+# --- Registros (logs) ----------------------------------------
+*.log
+logs/
+
+# --- Docker --------------------------------------------------
+docker-compose.override.yml
+
+# --- Sistema operativo y editores ----------------------------
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
