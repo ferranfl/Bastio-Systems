@@ -11,9 +11,26 @@
 # Nombre del proyecto: prefijo de contenedores, redes y volúmenes
 name: bastio
 
-services: {}
+services:
+  # ---------------------------------------------------------
+  # Servidor web / proxy inverso (T1.8)
+  # Único servicio expuesto al exterior: puertos 80 y 443.
+  # ---------------------------------------------------------
+  nginx:
+    image: nginx:1.30-alpine
+    container_name: bastio-nginx
+    ports:
+      - "80:80"     # HTTP
+      - "443:443"   # HTTPS (se configurará en la T3.3)
+    volumes:
+      # Configuración del sitio (solo lectura)
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      # Código de la aplicación (solo lectura)
+      - ./app:/var/www/html:ro
+    networks:
+      - bastio_front
+
   # Se añadirán en las siguientes tareas:
-  #   nginx    (T1.8)  -> redes: bastio_front
   #   php      (T1.9)  -> redes: bastio_front + bastio_back
   #   postgres (T2.1)  -> redes: bastio_back
 

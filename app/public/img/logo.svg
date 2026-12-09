@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 110" width="440" height="110"><title>BastióSystems</title><style>@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=block");</style><g transform="translate(12,12) scale(1.0)">
+  <polygon points="0,0 64,0 64,50 32,86 0,50" fill="#3A3632"/>
+  <rect x="12" y="15" width="40" height="13" rx="2" fill="#C4553A"/>
+  <rect x="13" y="36" width="38" height="11" rx="2" fill="none" stroke="#F6EFE6" stroke-width="2"/>
+  <circle cx="19" cy="21.5" r="2.8" fill="#F6EFE6"/>
+  <circle cx="19" cy="41.5" r="2.8" fill="#C4553A"/>
+</g><text x="96" y="70" text-anchor="start" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif" font-size="44" letter-spacing="0.5" fill="#3A3632"><tspan font-weight="600">bastió</tspan><tspan font-weight="400" fill="#C4553A">systems</tspan></text></svg>
