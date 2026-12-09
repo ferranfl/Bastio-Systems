@@ -1,0 +1,39 @@
+# =============================================================
+#  BastióSystems - Nodo 1 (Producción)
+#  Docker Compose: servicios web, aplicación y base de datos
+# =============================================================
+#  Uso (en el Nodo 1, desde la raíz del repositorio):
+#    docker compose config   -> valida el fichero
+#    docker compose up -d    -> levanta los servicios
+#    docker compose ps       -> estado de los contenedores
+# =============================================================
+
+# Nombre del proyecto: prefijo de contenedores, redes y volúmenes
+name: bastio
+
+services: {}
+  # Se añadirán en las siguientes tareas:
+  #   nginx    (T1.8)  -> redes: bastio_front
+  #   php      (T1.9)  -> redes: bastio_front + bastio_back
+  #   postgres (T2.1)  -> redes: bastio_back
+
+networks:
+  # Red de la capa web: comunica Nginx con PHP.
+  # Es la única capa que publicará puertos hacia fuera (80/443, a través de Nginx).
+  bastio_front:
+    name: bastio_front
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.1.0/24
+
+  # Red de la capa de datos: comunica PHP con PostgreSQL.
+  # internal: true -> sin salida a Internet y sin acceso desde el exterior;
+  # la base de datos solo es alcanzable desde los contenedores de esta red.
+  bastio_back:
+    name: bastio_back
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.2.0/24
