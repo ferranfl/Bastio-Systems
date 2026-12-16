@@ -30,8 +30,22 @@ services:
     networks:
       - bastio_front
 
-  # Se añadirán en las siguientes tareas:
-  #   php      (T1.9)  -> redes: bastio_front + bastio_back
+  # ---------------------------------------------------------
+  # Aplicación PHP-FPM (T1.9)
+  # Sin puertos publicados: solo Nginx puede hablar con PHP (9000).
+  # ---------------------------------------------------------
+  php:
+    build: ./php
+    image: bastio-php:1.0
+    container_name: bastio-php
+    volumes:
+      # Misma ruta que en Nginx, para que ambos localicen los ficheros
+      - ./app:/var/www/html:ro
+    networks:
+      - bastio_front   # recibe peticiones de Nginx
+      - bastio_back    # accederá a PostgreSQL (T2.1)
+
+  # Se añadirá en la siguiente tarea:
   #   postgres (T2.1)  -> redes: bastio_back
 
 networks:

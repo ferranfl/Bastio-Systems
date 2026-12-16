@@ -1,3 +1,8 @@
+<?php
+// Página provisional (T1.9). Se sustituirá por el login en la T1.10.
+declare(strict_types=1);
+$hora = date('d/m/Y H:i:s');
+?>
 <!doctype html>
 <html lang="ca">
 <head>
@@ -5,7 +10,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BastióSystems</title>
   <style>
-    /* Página provisional (T1.8). Se sustituirá por el login en la T1.10. */
     :root { --piedra: #3A3632; --terracota: #C4553A; --crema: #F6EFE6; }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center;
@@ -22,7 +26,7 @@
   <main>
     <img src="/img/logo.svg" alt="BastióSystems">
     <p>La teva infraestructura, a prova de caigudes.</p>
-    <small>Servidor web Nginx en funcionament · Nodo 1 (Producció)</small>
+    <small>Nginx i PHP en funcionament · <?= htmlspecialchars($hora) ?></small>
   </main>
 </body>
 </html>
